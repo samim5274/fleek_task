@@ -1,59 +1,236 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Mini ERP Procurement Module (Laravel 12)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A Mini ERP Procurement Module built with **Laravel 12** following clean architecture, Eloquent relationships, database transactions, and Laravel best practices.
 
-## About Laravel
+This project demonstrates a complete procurement workflow where employees create Purchase Requisitions (PR), managers approve or reject them, and the procurement team generates Purchase Orders (PO) from approved requisitions.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## 🚀 Features
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### 📊 Dashboard
 
-## Learning Laravel
+* Total Products
+* Total Suppliers
+* Pending Purchase Requisitions
+* Approved Purchase Requisitions
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+---
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### 📦 Product Management
 
-## Laravel Sponsors
+* Create Product
+* View Product List
+* Update Product
+* Delete Product
+* Stock Management
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+---
 
-### Premium Partners
+### 🚚 Supplier Management
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+* Create Supplier
+* View Supplier List
+* Update Supplier
+* Delete Supplier
 
-## Contributing
+---
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### 📝 Purchase Requisition (PR)
 
-## Code of Conduct
+* Create Purchase Requisition
+* Multiple Products in a Single Requisition
+* Automatic PR Number Generation (`PR-00001`)
+* Prevent Duplicate Products in the Same Requisition
+* Quantity Validation (Must be Greater Than Zero)
+* Database Transaction for Data Integrity
+* Search by:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+  * PR Number
+  * Employee
+  * Department
+* Filter by Status
+* Approve / Reject Requisition
+* Approved Requisitions Cannot Be Edited or Deleted
+* Requisition Report
 
-## Security Vulnerabilities
+---
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### 📄 Purchase Order (PO)
 
-## License
+* Create Purchase Order Only from Approved Requisitions
+* Automatic PO Number Generation (`PO-00001`)
+* Supplier Selection During PO Creation
+* Purchase Order Report
+* Search by:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+  * PO Number
+  * PR Number
+  * Supplier Name
+  * Supplier Phone
+
+---
+
+### 📦 Inventory Management
+
+* Product Stock Automatically Decreases when Products are Added to a Purchase Requisition
+* Stock Automatically Restores if Requisition Items are Removed
+* Transaction-based Stock Updates
+
+---
+
+## 🛠 Laravel Concepts Used
+
+* Laravel 12
+* MVC Architecture
+* Resource Controllers
+* Blade Templates
+* Eloquent ORM
+* Model Relationships
+* Route Model Binding
+* Request Validation
+* Database Transactions
+* Query Builder
+* Pagination
+* Search & Filtering
+* Seeders
+* Database Migrations
+
+---
+
+## 🗂 Database Structure
+
+* Departments
+* Employees
+* Suppliers
+* Products
+* Purchase Requisitions
+* Requisition Items
+* Purchase Orders
+
+---
+
+## 🔗 Eloquent Relationships
+
+* Department → Employees
+* Employee → Department
+* Purchase Requisition → Employee
+* Purchase Requisition → Department
+* Purchase Requisition → Requisition Items
+* Requisition Item → Product
+* Purchase Order → Supplier
+
+---
+
+## ✅ Business Rules
+
+* Automatic PR Number Generation
+* Automatic PO Number Generation
+* Only Approved Purchase Requisitions Can Generate Purchase Orders
+* Duplicate Products Are Not Allowed Within the Same Requisition
+* Quantity Must Be Greater Than Zero
+* Approved Requisitions Cannot Be Edited
+* Approved Requisitions Cannot Be Deleted
+* All Critical Operations Use Database Transactions
+* Input Validation for Every Form
+* Search and Filter Support
+* Clean CRUD Operations
+
+---
+
+## 📸 Modules
+
+* Dashboard
+* Product Management
+* Supplier Management
+* Purchase Requisition Management
+* Purchase Order Management
+* Reports
+
+---
+
+## ⚙️ Installation
+
+```bash
+git clone https://github.com/samim5274/fleek_task.git
+
+cd fleek_task
+
+composer install
+
+cp .env.example .env
+
+php artisan key:generate
+
+php artisan migrate --seed
+
+php artisan serve
+```
+
+---
+
+## 💻 Technologies
+
+* PHP 8.x
+* Laravel 12
+* MySQL
+* Blade
+* Tailwind CSS
+* Font Awesome
+
+---
+
+## 📁 Project Structure
+
+```
+app/
+├── Models
+├── Http
+│   ├── Controllers
+│   └── Requests
+database/
+├── migrations
+├── seeders
+resources/
+├── views
+routes/
+```
+
+---
+
+## 📌 Assignment Objectives Covered
+
+* ✅ Dashboard
+* ✅ Product CRUD
+* ✅ Supplier CRUD
+* ✅ Purchase Requisition with Multiple Products
+* ✅ Auto PR Number
+* ✅ Duplicate Product Qty update Prevention
+* ✅ Quantity Validation
+* ✅ Database Transactions
+* ✅ Approve / Reject Workflow
+* ✅ Prevent Editing/Deleting Approved PR
+* ✅ Purchase Order Creation from Approved PR
+* ✅ Auto PO Number
+* ✅ Search Functionality
+* ✅ Status Filtering
+* ✅ PR & PO Reports
+* ✅ Resource Controllers
+* ✅ Eloquent Relationships
+* ✅ Form Validation
+* ✅ Blade UI
+* ✅ Database Migration & Seeder
+* ✅ Pagination
+* ✅ Product Search
+* ✅ Stock Update Logic
+* ✅ Query Optimization
+
+---
+
+## 👨‍💻 Author
+
+**Shamim Hossain**
+
+Laravel Backend Developer
+
+GitHub: https://github.com/samim5274
